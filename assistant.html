@@ -19,11 +19,11 @@
 <meta name="twitter:title" content="المساعد — محكي عُمان">
 <meta name="twitter:description" content="اسأل عن مفردة عمانية: معناها وأصلها اللغوي والمنطقة التي وُثّقت فيها، من بيانات المعجم.">
 <meta name="twitter:image" content="https://qmsweb.github.io/mahkioman-preview/assets/img/og-cover.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/mahkioman-preview/assets/css/site.css">
-<link rel="stylesheet" href="/mahkioman-preview/assets/css/glass.css">
+<link rel="stylesheet" href="/mahkioman-preview/assets/css/assistant.css">
+<link rel="stylesheet" href="/mahkioman-preview/assets/css/language.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="/mahkioman-preview/assets/fonts/readex/ReadexPro-var.woff2">
 
 </head>
 <body data-nav="assistant"><a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
@@ -32,6 +32,14 @@
     <a class="brand" href="/mahkioman-preview/" aria-label="محكي عُمان — الصفحة الرئيسة">
       <img class="brand-logo" src="/mahkioman-preview/assets/img/logo-wordmark.png" alt="محكي عُمان" width="1832" height="396">
     </a>
+
+    <nav class="header-nav" aria-label="التنقل الرئيسي">
+      <a href="/mahkioman-preview/dialect.html">المعجم اللهجي</a>
+      <a href="/mahkioman-preview/map.html">الخريطة</a>
+      <a href="/mahkioman-preview/proverbs.html">الأمثال</a>
+      <a href="/mahkioman-preview/assistant.html" aria-current="page">المساعد الذكي</a>
+      <a href="/mahkioman-preview/sources.html">المصادر</a>
+    </nav>
 
     <button class="menu-btn" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -63,42 +71,69 @@
 
 <main id="main">
 <section class="page-head">
-      <div class="container">
-        <nav class="breadcrumbs" aria-label="مسار التصفح">
-          <a href="index.html">الرئيسة</a><span>›</span><span>المساعد</span>
-        </nav>
-        <h1>المساعد</h1>
-        <p>اسأل عن معنى مفردة لهجية، أو أصلها اللغوي، أو المنطقة التي وُثّقت فيها.</p>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="مسار التصفح">
+      <a href="/mahkioman-preview/">الرئيسة</a><span>›</span><span>المساعد</span>
+    </nav>
+    <h1>المساعد</h1>
+    <button class="mk-reset" id="mk-new" type="button">محادثة جديدة</button>
+  </div>
+</section>
+
+<section class="mk-chat">
+  <div class="container">
+    <div class="mk-shell" id="mk-app">
+      <div class="mk-thread" id="mk-main">
+        <section class="mk-empty" id="mk-empty" aria-labelledby="mk-empty-title">
+          <h2 class="mk-empty-title" id="mk-empty-title">ابدأ بالسؤال</h2>
+          <div class="mk-suggestions" id="mk-suggestions">
+            <button class="mk-suggestion" type="button" data-ask="ما معنى باوره؟">معنى مفردة</button>
+            <button class="mk-suggestion" type="button" data-ask="من أي لغة جاءت كلمة خرده؟">أصل المفردة</button>
+            <button class="mk-suggestion" type="button" data-ask="أي المناطق وُثّقت فيها مفردة نوط؟">منطقة المفردة</button>
+            <button class="mk-suggestion" type="button" data-ask="كم مفردة فارسية في المعجم وما أمثلتها؟">إحصاء الأصول</button>
+          </div>
+          <p class="mk-empty-hint">
+            يجيب من معجم محكي عُمان ويذكر مصدر كل مفردة؛ لا يخمّن خارج البيانات.
+          </p>
+        </section>
+
+        <div class="mk-messages" id="mk-messages"></div>
+        <div class="mk-sr-only" id="mk-live" role="status" aria-live="polite" aria-atomic="true"></div>
       </div>
-    </section>
 
-    <section class="tool-shell">
-      <div class="container">
-        <div class="panel chat-panel">
-          <div id="chat-log" class="chat-log" aria-live="polite"></div>
-
-          <div class="chat-suggestions" id="chat-suggestions">
-            <button type="button">ما معنى باوره؟</button>
-            <button type="button">من أي لغة جاءت خرده؟</button>
-            <button type="button">معنى نوط</button>
-            <button type="button">كم مفردة فارسية في المعجم؟</button>
+      <div class="mk-composer-shell">
+        <div class="mk-composer-width">
+          <div class="mk-alert" id="mk-alert" role="alert" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5h.01"></path></svg>
+            <span id="mk-alert-text"></span>
           </div>
 
-          <form id="chat-form" class="chat-form">
-            <label class="sr-only" for="chat-input">اكتب سؤالك</label>
-            <input id="chat-input" type="text" placeholder="اكتب سؤالك…" autocomplete="off" enterkeyhint="send">
-            <button class="btn" type="submit" id="chat-send">إرسال</button>
-            <button class="btn btn-ghost" type="button" id="chat-stop" hidden>إيقاف</button>
+          <form class="mk-composer" id="mk-form" autocomplete="off">
+            <label class="mk-sr-only" for="mk-input">سؤالك إلى محكي عُمان</label>
+            <textarea class="mk-input" id="mk-input" name="message" rows="1" maxlength="1500" placeholder="اسأل عن مفردة…"></textarea>
+
+            <div class="mk-composer-actions">
+              <button class="mk-stop" id="mk-stop" type="button" hidden>
+                <span class="mk-stop-square" aria-hidden="true"></span>
+                <span class="mk-sr-only">إيقاف</span>
+              </button>
+              <button class="mk-send" id="mk-send" type="submit" aria-label="إرسال السؤال" title="إرسال">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+              </button>
+            </div>
           </form>
 
-          <p class="small muted chat-note" id="chat-status" role="status" aria-live="polite">يجيب من معجم محكي عُمان، ويذكر مصدر كل مفردة.</p>
+          <p class="mk-disclaimer">
+            <strong>محكي عُمان</strong> قد يخطئ؛ تحقّق من المصادر.
+            <span class="mk-disclaimer-sub" id="mk-disclaimer-sub"></span>
+          </p>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-</main>
-<nav class="bottom-nav bottom-nav--glass" aria-label="التنقل السريع">
-  <span class="glass-thumb" aria-hidden="true"></span>
+</main><nav class="bottom-nav" aria-label="التنقل السريع">
   <a href="/mahkioman-preview/">
     <span class="bottom-nav-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
@@ -131,7 +166,7 @@
   </a>
 </nav>
 <script src="/mahkioman-preview/assets/js/site.js"></script>
-<script src="/mahkioman-preview/assets/js/glass.js" defer></script>
+<script src="/mahkioman-preview/assets/js/glass3d.js" defer></script>
 <script src="/mahkioman-preview/assets/js/assistant-config.js"></script>
 <script src="/mahkioman-preview/assets/js/assistant.js"></script>
 

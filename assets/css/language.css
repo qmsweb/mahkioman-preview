@@ -1,0 +1,698 @@
+/* ============================================================
+   طبقة لغة التصميم — مستعارة من نظام Vetric (Refero)
+   مسطّح بلا ظلال، حدود شعرية، زوايا 7–8px، سلّم تحريري، وأرقام جدولية.
+   لا تغيّر الهوية اللونية (الأحمر) ولا الخط (Readex Pro).
+   تُحمَّل بعد كل ملفات الأنماط حتى تسري على الموقع والمساعد معًا.
+   ============================================================ */
+
+/* ---------- الخط: Readex Pro (مُستضاف محليًا، متغيّر) ---------- */
+
+@font-face {
+  font-family: 'Readex Pro';
+  src: url('/assets/fonts/readex/ReadexPro-var.woff2') format('woff2-variations');
+  font-weight: 160 700;
+  font-style: normal;
+  font-display: swap;
+  font-named-instance: 'Regular';
+}
+
+:root {
+  --font: 'Readex Pro', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+
+:root {
+  /* شكل: قريب من المربع، لا كبسولات */
+  --radius: 9px;
+  --radius-sm: 7px;
+  --radius-pill: 8px;
+
+  /* عمق: لا ظلال؛ الفصل بحدود شعرية */
+  --shadow: none;
+  --shadow-hover: none;
+  --line-strong: #dbd7cc;
+
+  /* سلّم تحريري (نسبة ~1.25 من 16px) */
+  --display-1: clamp(1.9rem, 4.4vw, 2.85rem);
+  --display-2: clamp(1.45rem, 2.9vw, 1.95rem);
+  --display-3: clamp(1.12rem, 1.9vw, 1.3rem);
+
+  /* إيقاع المسافات */
+  --gap-section: clamp(40px, 7vw, 88px);
+}
+
+body {
+  font-size: 16.5px;
+  line-height: 1.85;
+}
+
+/* كسر أسطر متوازن للعناوين، ومنع الأرامل في الفقرات */
+h1,
+h2,
+h3,
+.home-pick-title,
+.page-head h1 {
+  text-wrap: balance;
+}
+
+p,
+li,
+.home-pick-body,
+.home-row-desc {
+  text-wrap: pretty;
+}
+
+/* ---------- السلّم الطباعي ---------- */
+
+h1, h2, h3, h4 {
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: var(--display-1);
+  line-height: 1.15;
+  margin-bottom: .55em;
+}
+
+h2 {
+  font-size: var(--display-2);
+  line-height: 1.22;
+}
+
+h3 {
+  font-size: var(--display-3);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* أرقام ثابتة العرض في كل ما هو جدولي أو إحصائي */
+table, .badge, .stat, .count, .num, [data-num] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- سطح مسطّح ---------- */
+
+.card,
+.result-card,
+.home-pick,
+.home-search,
+.panel,
+.sheet,
+.proverb-card,
+.region-card,
+.site-menu,
+.site-footer,
+.site-header {
+  box-shadow: none;
+}
+
+.card,
+.result-card,
+.home-pick,
+.proverb-card,
+.region-card,
+.panel {
+  border: 1px solid var(--line);
+}
+
+.card:hover,
+.home-pick:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--line-strong);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: rgba(247, 246, 242, .92);
+  backdrop-filter: saturate(1.4) blur(8px);
+}
+
+.site-menu {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* ---------- زوايا قريبة من المربع ---------- */
+
+.btn,
+.badge,
+.chip,
+.badge-soft,
+.found-as,
+.origin-label,
+.meaning-label,
+.menu-close,
+.menu-btn,
+.bottom-nav,
+.bottom-nav-icon,
+.mk-suggestions button,
+.mk-send,
+input,
+textarea,
+select,
+.search-field,
+.search-row input {
+  border-radius: var(--radius-pill);
+}
+
+.card,
+.home-pick,
+.home-today,
+.home-search,
+.proverb-card,
+.region-card,
+.panel,
+.mk-table-wrap,
+.mk-message,
+.mk-composer {
+  border-radius: var(--radius);
+}
+
+/* الشريط السفلي: شريط لا كبسولة */
+.bottom-nav {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: saturate(1.4) blur(12px);
+  box-shadow: none;
+}
+
+/* ---------- الرئيسة: مقدمة أوسع وأنظف ---------- */
+
+.home .home-hero h1 {
+  font-size: clamp(1.8rem, 3.9vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.home-hero {
+  padding-block: clamp(28px, 5vw, 52px) clamp(18px, 3vw, 30px);
+}
+
+/* عمود واحد متمركز في الرئيسة: العنوان والبحث والبطاقات على محور واحد */
+.home .container {
+  max-width: 820px;
+}
+
+.home-hero-inner {
+  max-width: 100%;
+}
+
+.home .home-band-head h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+}
+
+.home .home-pick-title {
+  font-size: clamp(1.35rem, 2.4vw, 1.6rem);
+  line-height: 1.4;
+}
+
+/* محاذاة واحدة: البطاقة وعنوان الشريط بعرض الحاوية نفسه */
+.home .home-today-grid.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.home .home-today.is-single .home-band-head,
+.home .home-band-head {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.home .home-pick-body {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+/* اقتباس بلا شريط جانبي: لون ووزن فقط */
+.home .home-pick-quote {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+  color: var(--muted);
+  font-style: normal;
+}
+
+.home-search-row {
+  gap: 8px;
+}
+
+.home-search input,
+.home-search-btn {
+  min-height: 52px;
+  border-radius: var(--radius-pill);
+}
+
+
+/* ============================================================
+   طبقة الزجاج — للعناصر العائمة فقط (شريط علوي، شريط سفلي،
+   شريط الكتابة، حقل البحث، القوائم المنبثقة). البطاقات تبقى ورقًا.
+   ============================================================ */
+
+:root {
+  --glass-fill: rgba(255, 255, 255, .58);
+  --glass-fill-strong: rgba(255, 255, 255, .74);
+  --glass-line: rgba(255, 255, 255, .62);
+  --glass-inner: rgba(255, 255, 255, .9);
+  --glass-blur: saturate(170%) blur(20px);
+}
+
+/* ---------- الدرجة الثانية: بطاقات وألواح زجاج 3D ---------- */
+
+/* المادة الأساسية: تعمل حتى قبل تحميل السكربت، وتُبنى عليها الطبقة 3D */
+.card,
+.result-card,
+.word-card,
+.home-pick,
+.home-index,
+.proverb,
+.value-card,
+.tool-card,
+.detail-card,
+.contact-card,
+.panel,
+.empty-state,
+.error-state,
+.chat-suggestions button,
+.mk-alert,
+.mk-table-wrap {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34));
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-color: rgba(255, 255, 255, .72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -1px 0 rgba(255, 255, 255, .38),
+    0 18px 40px -24px rgba(27, 29, 26, .32);
+}
+
+.g3d {
+  --gx: 50%;
+  --gy: 0%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  position: relative;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+  transform-style: preserve-3d;
+  transition:
+    transform .45s cubic-bezier(.16, .84, .3, 1),
+    box-shadow .45s cubic-bezier(.16, .84, .3, 1),
+    border-color .25s ease;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34));
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -1px 0 rgba(255, 255, 255, .38),
+    inset 1px 0 0 rgba(255, 255, 255, .5),
+    0 0 0 1px rgba(27, 29, 26, .035),
+    0 18px 40px -24px rgba(27, 29, 26, .38),
+    0 2px 6px -3px rgba(27, 29, 26, .12);
+}
+
+/* اللمعة المرآوية تتبع المؤشر */
+.g3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(220px circle at var(--gx) var(--gy),
+      rgba(255, 255, 255, .85),
+      rgba(255, 255, 255, .28) 38%,
+      rgba(255, 255, 255, 0) 66%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+/* حرف زجاجي متدرّج: يلمع أعلى وأسفل ويشفّ على الجانبين */
+.g3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(150deg,
+      rgba(255, 255, 255, .95),
+      rgba(255, 255, 255, .18) 30%,
+      rgba(255, 255, 255, .55) 62%,
+      rgba(255, 255, 255, .92));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .9;
+  z-index: 1;
+}
+
+.g3d > * { position: relative; z-index: 2; }
+
+/* غلاف الرابط يبقى طبقة تغطي البطاقة كاملة، وإلا صار النقر على الفراغ بلا نتيجة */
+.g3d > .entry-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* اللمعة والتأثيرات للمؤشر الدقيق وحده: لا شيء عند النقر باللمس */
+@media (hover: hover) and (pointer: fine) {
+  .g3d:hover::before,
+  .g3d:focus-visible::before {
+    opacity: 1;
+  }
+
+  .g3d:hover {
+    --lift: -3px;
+    border-color: rgba(255, 255, 255, .95);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -2px 6px rgba(255, 255, 255, .35),
+      inset 1px 0 0 rgba(255, 255, 255, .6),
+      0 26px 54px -26px rgba(27, 29, 26, .42),
+      0 4px 10px -4px rgba(27, 29, 26, .14);
+  }
+}
+
+/* فتحة الضوء على الأسطح العائمة */
+.bottom-nav,
+.site-header,
+.mk-composer-shell {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    0 -1px 0 rgba(255, 255, 255, .5),
+    0 16px 34px -30px rgba(27, 29, 26, .5);
+}
+
+/* قوائم طويلة (141 بطاقة): نفس المادة بلا تمويه خلفي — الفرق غير مرئي على خلفية ناعمة، والكلفة تنخفض كثيرًا */
+.entry,
+.search-item,
+.skeleton-card,
+.word-nav-link,
+.word-nav-all {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .06) 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .5));
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -1px 0 rgba(255, 255, 255, .4),
+    0 0 0 1px rgba(27, 29, 26, .035),
+    0 12px 26px -20px rgba(27, 29, 26, .34);
+}
+
+/* ---------- الدرجة الثالثة: عناصر التحكم ---------- */
+
+.btn-ghost,
+.btn-white,
+.chip,
+.badge,
+.badge-soft,
+.field-btn,
+.mk-suggestion,
+.word-share,
+.graph-toolbar,
+.graph-legend,
+.filters,
+.toolbar,
+.tool-shell {
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: saturate(150%) blur(10px);
+  backdrop-filter: saturate(150%) blur(10px);
+  border-color: var(--glass-line);
+}
+
+.btn-ghost:hover,
+.btn-white:hover,
+.chip:hover,
+.mk-suggestion:hover {
+  background: rgba(255, 255, 255, .78);
+}
+
+/* الحقول: زجاج أكثف لأن الكتابة تحتاج تباينًا كاملًا */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-color: rgba(27, 29, 26, .12);
+  box-shadow: inset 0 1px 2px rgba(27, 29, 26, .04);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(163, 58, 43, .45);
+  box-shadow: 0 0 0 3px rgba(163, 58, 43, .1);
+}
+
+/* جدول البيانات يبقى معتمًا: الأرقام لا تُقرأ على ضباب */
+.table-wrap,
+.graph-wrap {
+  background: rgba(255, 255, 255, .92);
+}
+
+/* الفوتر زجاجي بحافة واحدة */
+.site-footer {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .72));
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  backdrop-filter: saturate(150%) blur(14px);
+  border-top: 1px solid var(--glass-line);
+}
+
+/* شريط علوي: زجاج دافئ يذوب في الخلفية */
+.site-header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(250, 247, 243, .58));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom-color: rgba(230, 228, 220, .65);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+/* شريط سفلي */
+.bottom-nav {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .5));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-top-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+/* شريط الكتابة في المساعد */
+.mk-composer-shell {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(250, 247, 243, .74));
+  -webkit-backdrop-filter: saturate(170%) blur(24px);
+  backdrop-filter: saturate(170%) blur(24px);
+  border-top-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+.mk-composer {
+  background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: saturate(150%) blur(10px);
+  backdrop-filter: saturate(150%) blur(10px);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+/* حقل البحث في الرئيسة: كبسولة زجاجية تحيط بالزر */
+.home-search-row {
+  padding: 6px;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .42));
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  backdrop-filter: saturate(160%) blur(16px);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+.home-search-row input,
+.home-search-row input:focus {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* التركيز يظهر على الكبسولة كلها، لأن الحقل شفاف بالكامل */
+.home-search-row:focus-within {
+  border-color: rgba(163, 58, 43, .5);
+  box-shadow:
+    inset 0 1px 0 var(--glass-inner),
+    0 0 0 3px rgba(163, 58, 43, .12);
+}
+
+/* قائمة الاقتراحات المنبثقة */
+.home-suggest {
+  background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  backdrop-filter: saturate(160%) blur(18px);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+/* لوحة القائمة على الهاتف */
+.site-menu {
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: saturate(160%) blur(22px);
+  backdrop-filter: saturate(160%) blur(22px);
+}
+
+/* ضوء خلفي ثابت: يمنح الزجاج لونًا يكسر ضوءه في كل صفحة */
+html { background: var(--bg); }
+body { background: transparent; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 34% at 90% -6%, rgba(163, 58, 43, .16), transparent 68%),
+    radial-gradient(40% 32% at 2% 6%, rgba(246, 222, 200, .9), transparent 70%),
+    radial-gradient(36% 28% at 18% 42%, rgba(163, 58, 43, .075), transparent 70%),
+    radial-gradient(34% 26% at 78% 55%, rgba(196, 160, 120, .18), transparent 72%),
+    radial-gradient(44% 30% at 40% 78%, rgba(163, 58, 43, .06), transparent 72%),
+    radial-gradient(60% 40% at 50% 108%, rgba(163, 58, 43, .09), transparent 70%);
+  animation: ambient-drift 38s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-1.5%, 1.5%, 0) scale(1.06); }
+}
+
+/* سماكة الزجاج: حافة داخلية سفلية داكنة قليلًا تعطي إحساس الكتلة */
+.g3d {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -1px 0 rgba(255, 255, 255, .38),
+    inset 1px 0 0 rgba(255, 255, 255, .5),
+    inset 0 -10px 18px -14px rgba(27, 29, 26, .35),
+    0 0 0 1px rgba(27, 29, 26, .035),
+    0 18px 40px -24px rgba(27, 29, 26, .38),
+    0 2px 6px -3px rgba(27, 29, 26, .12);
+}
+
+/* ضوء خلفي يمنح الزجاج شيئًا يكسر ضوءه */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: -12% -18% auto;
+  height: clamp(320px, 48vh, 520px);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 62% at 76% 26%, rgba(163, 58, 43, .13), transparent 72%),
+    radial-gradient(38% 58% at 22% 12%, rgba(246, 219, 200, .7), transparent 74%);
+  filter: blur(6px);
+}
+
+/* احتياط: بلا تمويه تصبح الأسطح معتمة بدل شفافة */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header { background: rgba(247, 246, 242, .97); }
+  .bottom-nav { background: rgba(255, 255, 255, .97); }
+  .mk-composer-shell { background: rgba(247, 246, 242, .97); }
+  .mk-composer { background: #fff; }
+  .home-search-row { background: #fff; }
+  .home-suggest { background: #fff; }
+  .site-menu { background: #fff; }
+  .card, .result-card, .word-card, .home-pick, .panel, .contact-card,
+  .skeleton-card, .proverb, .entry, .value-card, .tool-card, .detail-card,
+  .search-item, .empty-state, .error-state, .chat-suggestions button,
+  .mk-alert, .mk-table-wrap, .word-nav-link, .word-nav-all,
+  .btn-ghost, .btn-white, .chip, .badge, .field-btn, .mk-suggestion,
+  .site-footer, .table-wrap, .graph-wrap, input, select, textarea { background: #fff; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header,
+  .bottom-nav,
+  .mk-composer-shell,
+  .mk-composer,
+  .home-search-row,
+  .home-suggest,
+  .site-menu,
+  .card,
+  .result-card,
+  .word-card,
+  .home-pick,
+  .proverb-card,
+  .region-card,
+  .panel {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- أسطح المتصفح من لوحة الألوان ---------- */
+
+html { caret-color: var(--accent); }
+
+::selection {
+  background: #f3ded8;
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d9d5ca transparent;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #dcd8cd;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: #c9c4b6; background-clip: content-box; }
+
+a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* ---------- لحظة الحركة الوحيدة: غسلة لونية واحدة في الرأس ---------- */
+
+.home-hero {
+  background:
+    radial-gradient(120% 90% at 50% -30%, #fbeae5 0%, rgba(251, 234, 229, 0) 62%),
+    var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .g3d { transition: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
